@@ -30,6 +30,7 @@ from matplotlib.lines import Line2D
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot_paper_figures import AQUA, BLUE, MUTED, ORANGE, save, style_axes  # noqa: E402
 
+FS_TICK, FS_LABEL, FS_LEGEND = 12, 13, 11   # text sizes (pt), as plot_power_modes.py
 STAGE_LABELS = {"baseline": "Baseline", "gpupre": "+ GPU\npreproc.", "customnms": "+ Fixed\nNMS",
                 "nms": "+ Fixed\nNMS", "fp16": "+ FP16",
                 "fp16_ultranms": "FP16 with\nstandard NMS"}
@@ -81,19 +82,26 @@ def main() -> None:
         kept = rows[s].get("baseline_dets_kept_025") or rows[s].get("baseline_dets_kept") or ""
         labels.append(STAGE_LABELS[s] + (f"\n{float(kept):.1f} % kept" if kept else "\n(reference)"))
     ax.set_xticks(range(len(stages)))
-    ax.set_xticklabels(labels, fontsize=7.5)
+    ax.set_xticklabels(labels)
     ax.tick_params(axis="x", length=0)
-    style_axes(ax, "Average precision (%)")
+    style_axes(ax, "")
+    for spine in ("left", "bottom"):   # black axes, ticks and labels (style_axes makes them grey)
+        ax.spines[spine].set_color("black")
+    ax.tick_params(colors="black", labelsize=FS_TICK)
+    ax.set_ylabel("Average precision (%)", fontsize=FS_LABEL)
+    ax.set_xlabel("Stage", fontsize=FS_LABEL)
     ax.set_ylim(0, top * 1.15)
     ax.set_xlim(-0.4, len(stages) - 0.6)
-    ax.set_title(f"{cfg['name']}: detection accuracy per stage ({cfg['dataset']})", fontsize=10)
+    # No title, as the other paper figures: the model and dataset (cfg["name"],
+    # cfg["dataset"]) belong in the caption.
     handles, _ = ax.get_legend_handles_labels()
     if cfg["control"] in stages:
         handles.append(Line2D([], [], linestyle="none", marker="o", markersize=7,
                               markerfacecolor="white", markeredgecolor=MUTED, markeredgewidth=2,
                               label="control, not a stage"))
-    fig.legend(handles=handles, frameon=False, fontsize=8, ncol=len(handles), loc="lower center")
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.legend(handles=handles, frameon=False, fontsize=FS_LEGEND, ncol=len(handles), loc="lower center",
+               columnspacing=1.5, handletextpad=0.5)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
     save(fig, Path(args.outdir or cfg["outdir"]), f"accuracy_{args.model}")
 
 
