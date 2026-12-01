@@ -3,7 +3,7 @@
 one-report counterpart to scripts/plot_paper_figures.py (which is fixed to
 the four canonical Baseline/Iteration 1-3 reports for the cross-iteration
 comparison figures). Use this one for any other report: a one-off test like
-reports/custom_nms_display_test.sqlite, a report from a future iteration, or
+reports/archive/yolov8n_iterations_2026-09/custom_nms_display_test.sqlite, a report from a future iteration, or
 just re-checking one existing report in isolation.
 
 Reuses the exact same analysis functions as scripts/analyze_nsys.py (the
@@ -19,7 +19,7 @@ Produces four figures, named after the input report's filename stem:
   <stem>_swimlane.png/pdf      - CPU/GPU swimlane for one representative frame, real per-kernel data
 
 Usage:
-    python3 scripts/plot_nsys_report.py reports/custom_nms_display_test.sqlite
+    python3 scripts/plot_nsys_report.py reports/archive/yolov8n_iterations_2026-09/custom_nms_display_test.sqlite
     python3 scripts/plot_nsys_report.py reports/<report>.sqlite \
         --outdir reports/figures --skip-frames 50 --frame-offset 100 --label "My Report"
 """

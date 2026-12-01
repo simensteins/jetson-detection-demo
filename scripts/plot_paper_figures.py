@@ -16,7 +16,7 @@ Two kinds of figures:
    exports (not a schematic/illustration) - every rectangle is an actual
    kernel or CUDA API call, drawn to scale. See extract_frame_timeline().
 
-Requires: matplotlib (pip install matplotlib). Reads reports/*.sqlite - run
+Requires: matplotlib (pip install matplotlib). Reads reports/archive/yolov8n_iterations_2026-09/*.sqlite - run
 this from the repo root, after the standard nsys profiling runs have produced
 those files (see any iteration script's docstring for the profiling command).
 
@@ -60,14 +60,15 @@ STAGES = ["Baseline", "Iteration 1\n(CUDA Graph)", "Iteration 2\n(GPU Preprocess
 # Verified summary data. Re-derived in-session from the canonical reports
 # with scripts/analyze_nsys.py and cross-checked against each iteration's
 # published Notion numbers:
-#   Baseline -> reports/baseline_localfile_2.sqlite + _3.sqlite (pooled)
-#   Iteration 1 -> reports/cuda_graph_iteration_2.sqlite (the corrected,
+#   (all in reports/archive/yolov8n_iterations_2026-09/)
+#   Baseline -> baseline_localfile_2.sqlite + _3.sqlite (pooled)
+#   Iteration 1 -> cuda_graph_iteration_2.sqlite (the corrected,
 #       --cuda-graph-trace=node capture - NOT cuda_graph_iteration_1.sqlite,
 #       which is the pre-fix --cuda-graph-trace=graph capture kept only for
 #       history; see Iteration 1's Notion page "A measurement bug found and
 #       fixed").
-#   Iteration 2 -> reports/cuda_graph_gpu_resize_iteration_1.sqlite (step 2b)
-#   Iteration 3 -> reports/cuda_graph_custom_nms_2.sqlite (post sync-fix)
+#   Iteration 2 -> cuda_graph_gpu_resize_iteration_1.sqlite (step 2b)
+#   Iteration 3 -> cuda_graph_custom_nms_2.sqlite (post sync-fix)
 # ---------------------------------------------------------------------------
 DATA = {
     "frame_time_ms":   [33.45, 24.73, 18.15, 13.47],   # true end-to-end, decode->draw
@@ -324,7 +325,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Generate publication-ready figures for the paper/report")
     p.add_argument("--outdir", default="reports/figures/yolov8n_vtest_2026-09",
                    help="Output directory for PNG/PDF figures (default: where this set lives)")
-    p.add_argument("--reports-dir", default="reports", help="Directory containing the .sqlite nsys reports")
+    p.add_argument("--reports-dir", default="reports/archive/yolov8n_iterations_2026-09", help="Directory containing the .sqlite nsys reports")
     args = p.parse_args()
 
     outdir = Path(args.outdir)

@@ -56,7 +56,7 @@ Common flags: `--config configs/default.yaml --source <file|rtsp://...> --no-dis
 | `scripts/plot_fps_bench.py [--set fps25w] [--mode plain\|nsys]` | Frame-time figure per model from `bench_fps.sh` results (default: the no-profiler runs): median of the runs, single runs as dots |
 | `scripts/plot_paper_figures.py` | The original YOLOv8n figure set (hard-coded September numbers) |
 
-Figures live in `reports/figures/<set>/`; see [`reports/figures/README.md`](../reports/figures/README.md).
+Figures live in `reports/figures/<set>/`; see [`reports/figures/README.md`](../reports/figures/README.md), and [`reports/README.md`](../reports/README.md) for what else is in `reports/`.
 
 ## Accuracy evaluation (on the Jetson)
 
